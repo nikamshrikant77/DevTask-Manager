@@ -1,0 +1,8 @@
+[
+  { "id": 1, "title": "Design dashboard layout", "project": "Website redesign", "status": "In Progress", "assignee": "Alex Morgan", "initials": "AM", "avatarColor": "bg-violet-100 text-violet-700", "dueDate": "Jan 08, 2027" },
+  { "id": 2, "title": "Set up project repository", "project": "DevTask Manager", "status": "Completed", "assignee": "Jordan Lee", "initials": "JL", "avatarColor": "bg-blue-100 text-blue-700", "dueDate": "Jan 04, 2027" },
+  { "id": 3, "title": "Build authentication flow", "project": "DevTask Manager", "status": "Pending", "assignee": "Sam Rivera", "initials": "SR", "avatarColor": "bg-amber-100 text-amber-700", "dueDate": "Jan 12, 2027" },
+  { "id": 4, "title": "Create component library", "project": "Design system", "status": "In Progress", "assignee": "Taylor Kim", "initials": "TK", "avatarColor": "bg-rose-100 text-rose-700", "dueDate": "Jan 10, 2027" },
+  { "id": 5, "title": "Write project requirements", "project": "DevTask Manager", "status": "Completed", "assignee": "Alex Morgan", "initials": "AM", "avatarColor": "bg-violet-100 text-violet-700", "dueDate": "Jan 03, 2027" },
+  { "id": 6, "title": "Plan upcoming sprint", "project": "Team operations", "status": "Pending", "assignee": "Jordan Lee", "initials": "JL", "avatarColor": "bg-blue-100 text-blue-700", "dueDate": "Jan 15, 2027" }
+]

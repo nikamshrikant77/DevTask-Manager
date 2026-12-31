@@ -1,6 +1,8 @@
 # DevTask Manager frontend
 
 The frontend uses React, Vite, and Tailwind CSS.
+The dashboard uses local sample tasks in `src/data/tasks.json`; it does not
+connect to the backend yet.
 
 ## Development
 
