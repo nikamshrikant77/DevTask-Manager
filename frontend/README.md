@@ -2,7 +2,8 @@
 
 The frontend uses React, Vite, and Tailwind CSS.
 The dashboard uses local sample tasks in `src/data/tasks.json`; it does not
-connect to the backend yet.
+connect to the backend yet. Recent tasks can be filtered by status and are
+displayed with the reusable `TaskCard` component.
 
 ## Development
 

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import TaskCard from './components/TaskCard.jsx'
 import tasks from './data/tasks.json'
 
 const icons = {
@@ -19,12 +20,6 @@ function Icon({ name, className = 'h-5 w-5' }) {
       {icons[name]}
     </svg>
   )
-}
-
-const statusStyles = {
-  Completed: 'bg-emerald-50 text-emerald-700',
-  Pending: 'bg-amber-50 text-amber-700',
-  'In Progress': 'bg-blue-50 text-blue-700',
 }
 
 const summaryCards = [
@@ -118,28 +113,23 @@ function App() {
             <section id="recent-tasks" className="min-w-0 scroll-mt-6 rounded-2xl border border-slate-200/80 bg-white shadow-[0_3px_15px_rgba(15,23,42,0.025)]">
               <div className="flex flex-wrap items-center justify-between gap-4 px-5 pt-6 sm:px-6">
                 <div><h2 className="text-lg font-bold tracking-tight">Recent Tasks</h2><p className="mt-1 text-sm text-slate-500">Keep track of work across your team.</p></div>
-                <span className="rounded-lg bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-500">{visibleTasks.length} {visibleTasks.length === 1 ? 'task' : 'tasks'}</span>
+                <span aria-live="polite" className="rounded-lg bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-500">{visibleTasks.length} {visibleTasks.length === 1 ? 'task' : 'tasks'}</span>
               </div>
               <div className="mt-6 flex gap-1 overflow-x-auto border-b border-slate-100 px-5 sm:px-6" role="group" aria-label="Filter tasks by status">
                 {filters.map((item) => (
                   <button key={item} onClick={() => setFilter(item)} aria-pressed={filter === item} className={`whitespace-nowrap border-b-2 px-3 pb-3 text-xs font-semibold transition ${filter === item ? 'border-blue-600 text-blue-600' : 'border-transparent text-slate-400 hover:text-slate-700'}`}>{item}</button>
                 ))}
               </div>
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[640px] text-left">
-                  <thead><tr className="border-b border-slate-100 text-[11px] font-semibold uppercase tracking-wider text-slate-400"><th scope="col" className="px-6 py-4">Task name</th><th scope="col" className="px-4 py-4">Status</th><th scope="col" className="px-4 py-4">Assignee</th><th scope="col" className="px-6 py-4">Due date</th></tr></thead>
-                  <tbody className="divide-y divide-slate-100">
+              <div className="@container p-5 sm:p-6">
+                {visibleTasks.length > 0 ? (
+                  <ul className="grid gap-3 @xl:grid-cols-2">
                     {visibleTasks.map((task) => (
-                      <tr key={task.id} className="transition hover:bg-slate-50/70">
-                        <td className="px-6 py-4"><p className="text-sm font-semibold text-slate-800">{task.title}</p><p className="mt-1 text-xs text-slate-400">{task.project}</p></td>
-                        <td className="px-4 py-4"><span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${statusStyles[task.status]}`}><span className="h-1.5 w-1.5 rounded-full bg-current" />{task.status}</span></td>
-                        <td className="px-4 py-4"><span className="flex items-center gap-2 text-xs font-medium text-slate-600"><span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${task.avatarColor}`}>{task.initials}</span>{task.assignee}</span></td>
-                        <td className="whitespace-nowrap px-6 py-4 text-xs font-medium text-slate-500">{task.dueDate}</td>
-                      </tr>
+                      <li key={task.id}><TaskCard task={task} /></li>
                     ))}
-                  </tbody>
-                </table>
-                {visibleTasks.length === 0 && <p className="px-6 py-8 text-sm text-slate-500">No tasks in this view.</p>}
+                  </ul>
+                ) : (
+                  <p className="py-3 text-sm text-slate-500">No tasks in this view.</p>
+                )}
               </div>
             </section>
 
