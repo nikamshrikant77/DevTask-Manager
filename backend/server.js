@@ -1,12 +1,30 @@
-const express = require('express')
+require('dotenv').config()
 
-const app = express()
-const port = process.env.PORT || 3000
+const mongoose = require('mongoose')
+const app = require('./app')
 
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok' })
-})
+const { MONGODB_URI, JWT_SECRET, PORT = 3000 } = process.env
 
-app.listen(port, () => {
-  console.log(`Server listening on port ${port}`)
-})
+if (!MONGODB_URI) {
+  console.error('MONGODB_URI is required. Copy backend/.env.example to backend/.env and configure it.')
+  process.exit(1)
+}
+
+if (!JWT_SECRET || JWT_SECRET.length < 32) {
+  console.error('JWT_SECRET must contain at least 32 characters.')
+  process.exit(1)
+}
+
+if (process.env.NODE_ENV === 'production' && !process.env.ADMIN_EMAIL) {
+  console.error('ADMIN_EMAIL is required in production so the initial administrator can be provisioned safely.')
+  process.exit(1)
+}
+
+mongoose.connect(MONGODB_URI)
+  .then(() => {
+    app.listen(PORT, () => console.log(`DevTask API listening on port ${PORT}`))
+  })
+  .catch((error) => {
+    console.error('Unable to connect to MongoDB:', error.message)
+    process.exit(1)
+  })

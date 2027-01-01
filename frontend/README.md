@@ -1,16 +1,26 @@
 # DevTask Manager frontend
 
-The frontend uses React, Vite, and Tailwind CSS.
-The dashboard uses local sample tasks in `src/data/tasks.json`; it does not
-connect to the backend yet. Recent tasks can be filtered by status and are
-displayed with the reusable `TaskCard` component.
+The React dashboard uses React Router for task detail routes and Axios for API requests. It includes JWT authentication, task create/read/update/delete, assignment, project and role management, notifications, dashboard statistics, title search, status/priority/project filters, sorting, and client-side pagination.
 
-## Development
+## Local setup
+
+Start MongoDB and the backend first:
 
 ```sh
+cd backend
+npm install
+copy .env.example .env
+npm run dev
+```
+
+Configure `backend/.env` before starting the API. In another terminal:
+
+```sh
+cd frontend
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. Run `npm run build` to create a production
-build, or `npm run lint` to check the source.
+Vite proxies `/api` to `http://localhost:3000`. To use a different API origin, set `VITE_API_URL` in a local `.env` file. Run `npm run lint` and `npm run build` before deployment.
+
+Direct task links use the `/tasks/:taskId` route. Static hosting must rewrite client-side routes to `index.html`.

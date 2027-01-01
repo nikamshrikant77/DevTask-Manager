@@ -1,0 +1,9 @@
+backend/data.json
+backend/data.json.tmp
+**/.env
+**/.env.*
+!**/.env.example
+frontend/dist/
+frontend/node_modules/
+backend/node_modules/
+node_modules/
